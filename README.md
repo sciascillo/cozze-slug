@@ -1,8 +1,10 @@
+<p align="center"><img src="logo.png" alt="Cozze Slug" width="460"></p>
+
 # 🦪 Cozze Slug — PRE-ALFA
 
 **▶ [GIOCA ORA](https://sciascillo.github.io/cozze-slug/)**
 
-> ⚠️ **Versione pre-alfa (v0.4)**: è **giocabile, con meno bug della v0.3**. Una missione completa dall'inizio al boss, però aspettatevi glitch, sbilanciamenti e comportamenti strani dei nemici. Segnalate tutto: è così che la pre-alfa guarisce.
+> ⚠️ **Versione pre-alfa (v0.5)**: è **giocabile, con meno bug della v0.3**. Logo ufficiale, BGM vera e sfondi rifatti. Una missione completa dall'inizio al boss, però aspettatevi glitch, sbilanciamenti e comportamenti strani dei nemici. Segnalate tutto: è così che la pre-alfa guarisce.
 
 Run-and-gun a scorrimento originale, ambientato sul lungomare di Bari.
 I controllori robot hanno sequestrato le cozze: Lou corre, salta e spara
@@ -12,7 +14,8 @@ Gioco scritto da zero in HTML5 Canvas + JavaScript, senza librerie.
 Le sprite (Lou animato, controllori, ragazza da liberare, triciclo, mini-carro,
 boss Gru del Porto, palazzi, palme, casse di cozze, power-up ed esplosioni)
 vengono dalla sprite sheet di Francesco, ritagliata e incorporata nel file;
-musica chiptune ed effetti sonori sono sintetizzati dal codice.
+La BGM è **Thunder Strike · Sant'Ncol** (`musica.mp3`, tasto **M** per zittirla);
+gli effetti sonori sono sintetizzati dal codice.
 
 Liberare la ragazza vale 1000 punti e lascia un panzerotto. Occhio al
 controllore sul triciclo: carica a tutta velocità.
