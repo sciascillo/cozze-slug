@@ -2,7 +2,7 @@
 
 **▶ [GIOCA ORA](https://sciascillo.github.io/cozze-slug/)**
 
-> ⚠️ **Versione pre-alfa (v0.3)**: è **giocabile, ma con troppi bug**. Una missione completa dall'inizio al boss, però aspettatevi glitch, sbilanciamenti e comportamenti strani dei nemici. Segnalate tutto: è così che la pre-alfa guarisce.
+> ⚠️ **Versione pre-alfa (v0.4)**: è **giocabile, con meno bug della v0.3**. Una missione completa dall'inizio al boss, però aspettatevi glitch, sbilanciamenti e comportamenti strani dei nemici. Segnalate tutto: è così che la pre-alfa guarisce.
 
 Run-and-gun a scorrimento originale, ambientato sul lungomare di Bari.
 I controllori robot hanno sequestrato le cozze: Lou corre, salta e spara

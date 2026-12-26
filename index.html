@@ -81,7 +81,7 @@
     <button data-k="grenade">🦪</button><button data-k="jump">⤒</button><button data-k="fire">🔥</button>
   </div>
 </div>
-<footer>Cozze Slug · PRE-ALFA v0.3 — giocabile ma con troppi bug: una missione completa, glitch inclusi nel prezzo. Libera la ragazza, abbatti il mini-carro e la Gru del Porto.</footer>
+<footer>Cozze Slug · PRE-ALFA v0.4 — giocabile, con meno bug della v0.3: una missione completa, glitch inclusi nel prezzo. Libera la ragazza, abbatti il mini-carro e la Gru del Porto.</footer>
 
 <script>
 "use strict";
@@ -118,14 +118,18 @@ const KEYMAP = {
   KeyL:"grenade", KeyC:"grenade"
 };
 addEventListener("keydown", e => {
+  if (e.repeat) { if (KEYMAP[e.code]) e.preventDefault(); return; }
   if (e.code === "KeyP" || e.code === "Escape") { togglePause(); return; }
   if (e.code === "KeyM") { musicOn = !musicOn; if (!musicOn) stopMusic(); else if (mode === "play") startMusic(); return; }
+  if ((e.code === "Enter" || e.code === "Space") && mode !== "play" && mode !== "pause") {
+    e.preventDefault(); startGame(); return;
+  }
   const k = KEYMAP[e.code]; if (!k) return;
   if (!keys[k]) pressed[k] = true;
   keys[k] = true; e.preventDefault();
-  if (mode !== "play" && mode !== "pause" && (e.code === "Enter" || e.code === "Space")) startGame();
 });
 addEventListener("keyup", e => { const k = KEYMAP[e.code]; if (k) keys[k] = false; });
+addEventListener("blur", () => { for (const k in keys) keys[k] = false; for (const k in pressed) pressed[k] = false; });
 document.querySelectorAll("#touch button").forEach(b => {
   const k = b.dataset.k;
   const on = e => { if (!keys[k]) pressed[k] = true; keys[k] = true; e.preventDefault(); };
@@ -226,6 +230,7 @@ reset();
 
 function startGame() {
   audio(); reset(); mode = "play"; overlay.style.display = "none";
+  for (const k in pressed) pressed[k] = false;
   tone(523,.1,"square",.045); tone(784,.14,"square",.045,0,.11);
   startMusic();
 }
@@ -247,6 +252,9 @@ function showEnd(won) {
 
 // ================= AIUTANTI =================
 const overlap = (a,b) => a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y;
+const playerBox = () => player.crouch
+  ? {x:player.x, y:player.y + player.h - 34, w:player.w, h:34}
+  : player;
 function floater(x, y, txt, color, big) { floaters.push({x, y, txt, color:color||"#fff", t:0, big:!!big}); }
 function burst(x, y, n, colors, spd, grav) {
   for (let i = 0; i < n; i++) {
@@ -296,7 +304,7 @@ function hurtPlayer(dmg) {
     p.hp = 0; mode = "dead"; p.deadT = 0; sBoom(true); shake = 14;
     boomFx(p.x+15, p.y+28, 1.5);
     burst(p.x+15, p.y+28, 44, ["#ffb340","#ff5a4e","#fff3c4"], 5.4);
-    setTimeout(() => showEnd(false), 1400);
+    setTimeout(() => { if (mode === "dead") showEnd(false); }, 1400);
   }
 }
 function killEnemy(e) {
@@ -333,23 +341,24 @@ function explode(x, y, radius, dmg, hurtsPlayer) {
   if (hurtsPlayer && Math.hypot(player.x+15-x, player.y+28-y) < radius * .8) hurtPlayer(18);
 }
 function killBoss() {
+  const bx = boss.x, by = boss.y;
   score += 3000; shake = 18; hitstop = 6; sBoom(true);
   for (let i = 0; i < 5; i++)
-    setTimeout(() => boomFx(boss.x + 30 + Math.random()*140, boss.y + 30 + Math.random()*170, 1.3), i*130);
+    setTimeout(() => boomFx(bx + 30 + Math.random()*140, by + 30 + Math.random()*170, 1.3), i*130);
   burst(boss.x+boss.w/2, boss.y+boss.h/2, 90, ["#ff9a3c","#7fd4ff","#fff3c4"], 6.8);
   floater(boss.x+40, boss.y-24, "+3000", "#ffb340", true);
   corpses.push({type:"boss", x:boss.x, y:boss.y, dir:1, t:0});
   boss = null; ebullets = []; egrenades = [];
-  mode = "win"; setTimeout(() => showEnd(true), 1700);
+  mode = "win"; setTimeout(() => { if (mode === "win") showEnd(true); }, 1700);
 }
 
 // ================= AGGIORNAMENTO =================
 function update() {
   frame++;
   if (hitstop > 0) { hitstop--; return; }
-  if (mode === "title") { camX = 260 + Math.sin(frame * .0035) * 240; updateFx(); return; }
-  if (mode === "pause") return;
-  if (mode === "dead" || mode === "win") { player.deadT++; updateFx(); return; }
+  if (mode === "title") { camX = 260 + Math.sin(frame * .0035) * 240; updateFx(); for (const k in pressed) pressed[k] = false; return; }
+  if (mode === "pause") { for (const k in pressed) pressed[k] = false; return; }
+  if (mode === "dead" || mode === "win") { player.deadT++; updateFx(); for (const k in pressed) pressed[k] = false; return; }
   const p = player;
   if (banner) { banner.t++; if (banner.t > 190) banner = null; }
   if (comboT > 0) { comboT--; if (comboT === 0) combo = 0; }
@@ -426,7 +435,7 @@ function update() {
   bullets = bullets.filter(b => b.x > camX-90 && b.x < camX+W+180 && b.y > -70 && b.y < H+40);
   for (const b of ebullets) { b.x += b.vx; b.y += b.vy; }
   ebullets = ebullets.filter(b => b.x > camX-140 && b.x < camX+W+220 && b.y > -90 && b.y < H+60);
-  for (const b of ebullets) if (overlap(b, p)) { b.x = -9999; hurtPlayer(9); }
+  for (const b of ebullets) if (overlap(b, playerBox())) { b.x = -9999; hurtPlayer(9); }
   ebullets = ebullets.filter(b => b.x > -9000);
 
   // --- granate ---
@@ -475,7 +484,7 @@ function update() {
       e.muzzle = 3; sEShoot();
     }
     e.muzzle = Math.max(0, (e.muzzle || 0) - 1);
-    if (overlap(e, p)) hurtPlayer(e.type === "runner" ? 10 : 8);
+    if (overlap(e, playerBox())) hurtPlayer(e.type === "runner" ? 10 : 8);
   }
   for (const b of bullets) {
     for (const e of enemies) {
@@ -521,13 +530,15 @@ function update() {
     }
     b.spawnCd--;
     if (b.spawnCd <= 0 && enemies.length < 3) { b.spawnCd = 540; spawnEnemy("drone", b.x - 80); }
-    if (overlap(b, p)) hurtPlayer(16);
+    if (b.hp < b.maxhp/2 && frame % 6 === 0)
+      burst(b.x+60+Math.random()*90, b.y+40, 2, ["rgba(70,64,60,.8)"], 1.2, -.05);
+    if (overlap(b, playerBox())) hurtPlayer(16);
   }
 
   // --- prigioniere da liberare ---
   for (const pr of prisoners) {
     pr.t++;
-    if (pr.state === "wait" && Math.abs(p.x - pr.x) < 58) {
+    if (pr.state === "wait" && Math.abs(p.x - pr.x) < 58 && p.y + p.h > GROUND - 90) {
       pr.state = "run"; score += 1000; sPick();
       floater(pr.x, GROUND-130, "LIBERATA! +1000", "#ffb340", true);
       pickups.push({x:pr.x+30, y:GROUND-44, type:"panzerotto", t:0});
@@ -707,8 +718,6 @@ function drawBoss() {
   ctx.beginPath(); ctx.ellipse(cx, GROUND+8, 120, 10, 0, 0, 7); ctx.fill();
   spr("boss", cx-186, bottom-316, 372, 316, false, b.flash > 0 ? .6 : 1);
   if (b.muzzle > 0) spr("muzzle", b.x-camX-72, b.y+128, 60, 60, true);
-  if (b.hp < b.maxhp/2 && frame % 6 === 0)
-    burst(b.x+60+Math.random()*90, b.y+40, 2, ["rgba(70,64,60,.8)"], 1.2, -.05);
 }
 function drawCorpse(c) {
   const alpha = Math.max(0, 1 - c.t/(c.type === "boss" ? 240 : 70));
@@ -854,8 +863,17 @@ function draw() {
     ctx.fillStyle = "rgba(255,60,40,.15)"; ctx.fillRect(0,0,W,H);
   }
 }
-function loop() { update(); draw(); requestAnimationFrame(loop); }
-loop();
+let lastTs = 0, accMs = 0;
+function loop(ts) {
+  requestAnimationFrame(loop);
+  if (!lastTs) lastTs = ts;
+  accMs += Math.min(ts - lastTs, 250); lastTs = ts;
+  let steps = 0;
+  while (accMs >= 1000/60 && steps < 5) { update(); accMs -= 1000/60; steps++; }
+  if (steps === 5) accMs = 0;
+  draw();
+}
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>
