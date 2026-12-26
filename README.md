@@ -1,0 +1,47 @@
+# 🦪 Cozze Slug — PRE-ALFA
+
+**▶ [GIOCA ORA](https://sciascillo.github.io/cozze-slug/)**
+
+> ⚠️ **Versione pre-alfa (v0.3)**: è **giocabile, ma con troppi bug**. Una missione completa dall'inizio al boss, però aspettatevi glitch, sbilanciamenti e comportamenti strani dei nemici. Segnalate tutto: è così che la pre-alfa guarisce.
+
+Run-and-gun a scorrimento originale, ambientato sul lungomare di Bari.
+I controllori robot hanno sequestrato le cozze: Lou corre, salta e spara
+fino alla Gru del Porto per liberarle tutte.
+
+Gioco scritto da zero in HTML5 Canvas + JavaScript, senza librerie.
+Le sprite (Lou animato, controllori, ragazza da liberare, triciclo, mini-carro,
+boss Gru del Porto, palazzi, palme, casse di cozze, power-up ed esplosioni)
+vengono dalla sprite sheet di Francesco, ritagliata e incorporata nel file;
+musica chiptune ed effetti sonori sono sintetizzati dal codice.
+
+Liberare la ragazza vale 1000 punti e lascia un panzerotto. Occhio al
+controllore sul triciclo: carica a tutta velocità.
+
+## Come si gioca
+
+| Tasto | Azione |
+|---|---|
+| ← → (o A/D) | Muoviti |
+| ↑ (o W) | Mira in alto |
+| ↓ (o S) | Accovacciati |
+| J (o X) | Fuoco |
+| K / Spazio | Salto |
+| L (o C) | Granata-cozza |
+
+Su telefono compaiono i pulsanti touch.
+
+## Power-up baresi
+
+- 🌶 **Peroncino** — fuoco triplo per 14 secondi
+- 🥟 **Panzerotto** — ricarica la vita
+- 🦪 **Cozze** — punti e granate-cozza extra
+
+## Nemici
+
+Controllori robot, corridori, droni e torrette-vigile, fino al boss finale:
+**La Gru del Porto**.
+
+---
+
+*Cozze Slug è un'opera originale ispirata ai classici run-and-gun arcade.
+Non contiene codice, grafica o suoni di altri giochi.*
