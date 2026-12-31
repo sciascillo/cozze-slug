@@ -6,6 +6,8 @@
 
 > ⚠️ **Versione pre-alfa (v0.6)**: è **giocabile, con meno bug della v0.3**. Logo ufficiale, BGM vera, sfondi rifatti e sprite ri-estratte pulite dalla sheet (droni veri, niente frammenti dei vicini). Una missione completa dall'inizio al boss, però aspettatevi glitch, sbilanciamenti e comportamenti strani dei nemici. Segnalate tutto: è così che la pre-alfa guarisce.
 
+[![🥟 Buy me a Panzerotto](https://img.shields.io/badge/Buy_me_a_Panzerotto-d9431f?style=for-the-badge&logo=buymeacoffee&logoColor=ffb340)](https://buymeacoffee.com/sciascillo)
+
 Run-and-gun a scorrimento originale, ambientato sul lungomare di Bari.
 I controllori robot hanno sequestrato le cozze: Lou corre, salta e spara
 fino alla Gru del Porto per liberarle tutte.
